@@ -4,4 +4,7 @@ data class GameState (
     val player: Player,
     val house: House,
     val actualDay: Int
-)
+) {
+    val gameOver: Boolean
+        get() = house.daysLeft == 0 && house.rent > player.money
+}
