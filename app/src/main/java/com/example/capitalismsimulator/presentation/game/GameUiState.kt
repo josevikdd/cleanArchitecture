@@ -1,4 +1,4 @@
-package com.example.capitalismsimulator.presentation
+package com.example.capitalismsimulator.presentation.game
 
 data class GameUiState (
     val name: String,

@@ -1,4 +1,4 @@
-package com.example.capitalismsimulator.presentation
+package com.example.capitalismsimulator.presentation.game
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
