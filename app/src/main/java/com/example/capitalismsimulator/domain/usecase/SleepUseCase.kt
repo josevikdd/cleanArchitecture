@@ -10,6 +10,10 @@ class SleepUseCase(
     operator fun invoke(): GameState{
         val gameState = repository.getGameState()
 
+        if (gameState.gameOver){
+            return gameState
+        }
+
         val updatedPlayer = gameState.player.copy(
             energy = (gameState.player.energy + Random.nextInt(40, 71)).coerceAtMost(100)
         )

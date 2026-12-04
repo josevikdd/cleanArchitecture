@@ -9,7 +9,7 @@ class PayRentUseCase(
     operator fun invoke(): GameState{
         val gameState = repository.getGameState()
 
-        if (gameState.player.money < gameState.house.rent){
+        if (gameState.player.money < gameState.house.rent || gameState.gameOver){
             return gameState
         }
 

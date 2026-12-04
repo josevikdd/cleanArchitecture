@@ -11,7 +11,7 @@ class WorkUseCase (
     operator fun invoke(): GameState{
         val gameState = repository.getGameState()
 
-        if (!gameState.player.canWork){
+        if (!gameState.player.canWork || gameState.gameOver){
             return gameState
         }
 
