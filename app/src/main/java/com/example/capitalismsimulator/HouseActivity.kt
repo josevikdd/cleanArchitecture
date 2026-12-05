@@ -1,20 +1,47 @@
 package com.example.capitalismsimulator
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
+import com.example.capitalismsimulator.databinding.ActivityHouseBinding
+import com.example.capitalismsimulator.presentation.GameViewModelFactory
+import com.example.capitalismsimulator.presentation.game.GameUiState
+import com.example.capitalismsimulator.presentation.game.GameViewModel
 
 class HouseActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityHouseBinding
+    private lateinit var viewModel: GameViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_house)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        binding = ActivityHouseBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        viewModel = ViewModelProvider(
+            this,
+            GameViewModelFactory()
+        )[GameViewModel::class.java]
+
+        binding.btnPayRent.setOnClickListener {
+            viewModel.onPayRent()
         }
+
+        binding.btnBack.setOnClickListener {
+            finish()
+        }
+
+        viewModel.uiState.observe(this) { state ->
+            render(state)
+        }
+    }
+
+    private fun render(state: GameUiState) {
+        binding.tvMoney.text = "Dinero: ${state.money} €"
+        binding.tvRent.text = "Alquiler: ${state.rent} €"
+        binding.tvDaysLeft.text = "Días restantes: ${state.daysLeft}"
+
+        binding.btnPayRent.isEnabled = state.canPayRent
     }
 }
