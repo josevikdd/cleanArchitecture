@@ -10,7 +10,7 @@ class SleepUseCase(
     operator fun invoke(): GameState{
         val gameState = repository.getGameState()
 
-        if (gameState.gameOver){
+        if (gameState.gameOver || !gameState.canSleep){
             return gameState
         }
 

@@ -7,4 +7,7 @@ data class GameState (
 ) {
     val gameOver: Boolean
         get() = house.daysLeft == 0 && house.rent > player.money
+
+    val canSleep: Boolean
+        get() = house.daysLeft > 0 && !gameOver
 }

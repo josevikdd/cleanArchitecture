@@ -54,6 +54,7 @@ class GameViewModel(
             actualDay = gameState.actualDay,
             canWork = gameState.player.canWork && !gameState.gameOver,
             canPayRent = gameState.player.money > gameState.house.rent && !gameState.gameOver,
+            canSleep = gameState.house.daysLeft > 0 && !gameState.gameOver,
             gameOver = gameState.gameOver
         )
     }

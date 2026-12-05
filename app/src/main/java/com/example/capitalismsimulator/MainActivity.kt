@@ -59,7 +59,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvDaysLeft.text = "Días restantes: ${state.daysLeft}"
 
         binding.btnWork.isEnabled = state.canWork
-        binding.btnSleep.isEnabled = !state.gameOver
+        binding.btnSleep.isEnabled = state.canSleep && !state.gameOver
 
         binding.tvGameOver.visibility =
             if (state.gameOver) View.VISIBLE else View.GONE

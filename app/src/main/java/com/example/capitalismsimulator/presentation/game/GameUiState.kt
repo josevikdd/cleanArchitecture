@@ -9,5 +9,6 @@ data class GameUiState (
     val actualDay: Int,
     val canWork: Boolean,
     val canPayRent: Boolean,
+    val canSleep: Boolean,
     val gameOver: Boolean
 )
